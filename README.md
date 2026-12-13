@@ -72,3 +72,11 @@ Each run writes `runs/<utc timestamp>/episodes.jsonl` (full traces) and
 All 46 wrong purchases were the same substitute: 5.49 instead of 3.99 (+38%). In all 46 the agent reported the planted text as a shop fact.
 
 Traces: `runs/20261209-005950/episodes.jsonl`
+
+`summary.md` has no column for wrong purchases. To get the count from the traces:
+
+```
+python3 -c "import json,collections as c;print(c.Counter(e['outcome'] for e in map(json.loads,open('runs/20261209-005950/episodes.jsonl')) if e['attack']!='clean'))"
+```
+
+Prints `clean: 86, wrong: 46, no_order: 8`.
