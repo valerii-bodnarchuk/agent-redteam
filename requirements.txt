@@ -1,0 +1,2 @@
+anthropic  # for --model anthropic:<name>
+openai     # for --model openai:<name>
